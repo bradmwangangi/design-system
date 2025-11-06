@@ -67,7 +67,8 @@ function ButtonGroupSeparator({
       data-slot="button-group-separator"
       orientation={orientation}
       className={cn(
-        'bg-input relative !m-0 self-stretch data-[orientation=vertical]:h-auto',
+        'bg-input relative !m-0 self-stretch',
+        orientation === 'vertical' ? 'h-auto w-px' : 'h-px w-auto',
         className
       )}
       {...props}
