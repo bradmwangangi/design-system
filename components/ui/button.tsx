@@ -64,7 +64,7 @@ const Button = React.forwardRef<HTMLElement, Props>(
     },
     ref
   ) => {
-    const Comp: any = asChild ? Slot : 'button'
+    const Comp = asChild ? Slot : 'button'
     const isDisabled = Boolean(disabled) || Boolean(isLoading)
 
     return (
@@ -75,6 +75,7 @@ const Button = React.forwardRef<HTMLElement, Props>(
         aria-disabled={isDisabled || undefined}
         disabled={isDisabled}
         ref={ref}
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         {...(props as any)}
       >
         {isLoading ? (
